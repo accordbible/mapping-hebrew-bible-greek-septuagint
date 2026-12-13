@@ -224,7 +224,7 @@ FROM hebrew_to_greek p WHERE p.HebrewBook=1 AND p.HebrewChapter=1 AND p.HebrewVe
 
 - Greek text: Rahlfs 1935 Septuagint —
   [accordbible/greek-septuagint](https://github.com/accordbible/greek-septuagint)
-- Hebrew text: Hebrew Bible with Strong numbering —
+- Hebrew text: **Biblia Hebraica Stuttgartensia (Amstelodamensis) [BHS5]** —
   [accordbible/hebrew-bible](https://github.com/accordbible/hebrew-bible)
 
 Confidence values are heuristic alignment scores, not probabilities — see the
