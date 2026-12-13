@@ -1,0 +1,29 @@
+[
+ {
+  "pass": 1,
+  "matches": 22647,
+  "joins": 3607,
+  "unmapped_hebrew": 15622,
+  "unmapped_greek": 5025,
+  "strong_pairs": 4493,
+  "seconds": 5
+ },
+ {
+  "pass": 2,
+  "matches": 22504,
+  "joins": 2953,
+  "unmapped_hebrew": 15518,
+  "unmapped_greek": 4973,
+  "strong_pairs": 4540,
+  "seconds": 5
+ },
+ {
+  "pass": 3,
+  "matches": 22492,
+  "joins": 2926,
+  "unmapped_hebrew": 15520,
+  "unmapped_greek": 4986,
+  "strong_pairs": 4546,
+  "seconds": 5
+ }
+]
