@@ -219,7 +219,13 @@ FROM hebrew_to_greek p WHERE p.HebrewBook=1 AND p.HebrewChapter=1 AND p.HebrewVe
 
 ---
 
-*Built as part of the [LXX-Rahlfs-1935](https://github.com/eliranwong/LXX-Rahlfs-1935)
-project. Word order base: Rahlfs 1935 Greek; Hebrew side: MT with Strong
-numbering. Confidence values are heuristic alignment scores, not probabilities —
-see the docs for the full taxonomy.*
+*Built as part of the [AccordBible](https://accordbible.org) project
+([GitHub](https://github.com/accordbible)).
+
+- Greek text: Rahlfs 1935 Septuagint —
+  [accordbible/greek-septuagint](https://github.com/accordbible/greek-septuagint)
+- Hebrew text: Hebrew Bible with Strong numbering —
+  [accordbible/hebrew-bible](https://github.com/accordbible/hebrew-bible)
+
+Confidence values are heuristic alignment scores, not probabilities — see the
+docs for the full taxonomy.*
