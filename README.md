@@ -20,10 +20,10 @@ any tool):
 
 | File | Base side | Rows | Words paired |
 |---|---|---|---|
-| `hebrew_to_greek.tsv` / `.sqlite` | Hebrew word order (books 1–39) | 450,418 | 381,222 / 426,581 (89.4%) |
-| `greek_to_hebrew.tsv` / `.sqlite` | LXX Greek word order | 482,791 | 402,110 / 479,842 (83.8%) |
+| `hebrew_to_greek_main.tsv` / `.sqlite` | Hebrew word order (books 1–39) | 450,418 | 381,222 / 426,581 (89.4%) |
+| `greek_main_to_hebrew.tsv` / `.sqlite` | LXX Greek word order | 482,791 | 402,110 / 479,842 (83.8%) |
 | `hebrew_to_greek_alternate.tsv` / `.sqlite` | Hebrew, books 6/7/27 | 37,994 | 21,181 / 36,683 |
-| `greek_to_hebrew_alternate.tsv` / `.sqlite` | LXX *alternate* recensions | 27,478 | 22,478 / 27,464 (81.9%) |
+| `greek_alternate_to_hebrew.tsv` / `.sqlite` | LXX *alternate* recensions | 27,478 | 22,478 / 27,464 (81.9%) |
 
 Each row carries: base WordID, book/chapter/verse, base word text, the
 counterpart word's WordID, book/chapter/verse and text, a **`Move`** type, and
@@ -172,9 +172,9 @@ particles, Hebrew articles/waw/אֵת, and LXX addenda with no MT text — see
 
 ## How you can use this
 
-1. **Parallel reading / study tools.** Feed `hebrew_to_greek` into a reader and
+1. **Parallel reading / study tools.** Feed `hebrew_to_greek_main` into a reader and
    highlight, for every Hebrew word you tap, the exact Greek word(s) that
-   render it — and vice versa with `greek_to_hebrew`. This is the data layer
+   render it — and vice versa with `greek_main_to_hebrew`. This is the data layer
    you *wish* a Hebrew–LXX interlinear app had.
 
 2. **Reverse interlinears & Bible software.** The `sqlite` copies are indexed
@@ -188,7 +188,7 @@ particles, Hebrew articles/waw/אֵת, and LXX addenda with no MT text — see
    ```sql
    -- LXX-only words in Daniel 1
    SELECT GreekChapter, GreekVerse, GreekWord
-   FROM greek_to_hebrew WHERE GreekBook = 27 AND GreekChapter = 1 AND Move = 'none';
+   FROM greek_main_to_hebrew WHERE GreekBook = 27 AND GreekChapter = 1 AND Move = 'none';
    ```
 
 4. **Recension studies.** The alternate stream lets you diff **Joshua A vs
@@ -213,7 +213,7 @@ particles, Hebrew articles/waw/אֵת, and LXX addenda with no MT text — see
 ```sql
 -- Every counterpart of every word of Genesis 1:1, in Hebrew order
 SELECT p.HebrewWord, p.GreekWord, p.Move, p.Conf
-FROM hebrew_to_greek p WHERE p.HebrewBook=1 AND p.HebrewChapter=1 AND p.HebrewVerse=1;
+FROM hebrew_to_greek_main p WHERE p.HebrewBook=1 AND p.HebrewChapter=1 AND p.HebrewVerse=1;
 --      בָּרָא -> ἐποίησεν | אֱלֹהִים -> θεὸς | הַ -> τὸν | שָׁמַיִם -> οὐρανὸν | ... | אָרֶץ -> γῆν
 ```
 

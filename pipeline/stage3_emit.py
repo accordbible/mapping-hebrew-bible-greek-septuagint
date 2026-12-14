@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Stage 3: emit the four deliverables from stage2_alignments.sqlite.
 
-  hebrew_to_greek.tsv / .sqlite   base = Hebrew word order (books 1-39)
-  greek_to_hebrew.tsv / .sqlite   base = LXX Greek word order (main stream)
+  hebrew_to_greek_main.tsv / .sqlite    base = Hebrew word order (books 1-39)
+  greek_main_to_hebrew.tsv / .sqlite    base = LXX Greek word order (main stream)
 
 Row semantics: one row per (base word, counterpart word) pair; n/m matches
 emit repeated base rows; words with no counterpart emit ONE row with the
@@ -107,5 +107,5 @@ def build(is_hebrew, header, name, ids):
     print(name + ": rows", n_rows, "| base words", len(ids),
           "| with pairs", matched, "| unmapped", unmapped)
 
-build(True, HDR_H, "hebrew_to_greek" + SUF, h_ids)
-build(False, HDR_G, "greek_to_hebrew" + SUF, g_ids)
+build(True, HDR_H, "hebrew_to_greek_alternate" if ALT else "hebrew_to_greek_main", h_ids)
+build(False, HDR_G, "greek_alternate_to_hebrew" if ALT else "greek_main_to_hebrew", g_ids)

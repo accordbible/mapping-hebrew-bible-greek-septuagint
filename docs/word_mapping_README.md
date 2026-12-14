@@ -9,7 +9,7 @@ Books 1–39, `Source='main'`, Rahlfs-style grid). Plan:
 
 Four deliverable files (same schema, two directions), plus supporting datasets.
 
-### `hebrew_to_greek.tsv` / `hebrew_to_greek.sqlite`
+### `hebrew_to_greek_main.tsv` / `hebrew_to_greek_main.sqlite`
 
 **One row per Hebrew word × Greek counterpart.** The Hebrew word order is the
 base: every Hebrew word of Books 1–39 (426,581 words) appears at least once, in
@@ -33,7 +33,7 @@ single row with empty Greek columns and `Move`=`none`. So row count ≥ base-wor
 count, and the file can be used as a straightforward Hebrew-word-ordered reading
 of the LXX.
 
-### `greek_to_hebrew.tsv` / `greek_to_hebrew.sqlite`
+### `greek_main_to_hebrew.tsv` / `greek_main_to_hebrew.sqlite`
 
 The exact mirror: LXX Greek word order as base (every Greek word of the main
 stream, Books 1–39, appears), Hebrew columns as counterpart, same `Move`/`Conf`.
@@ -96,7 +96,7 @@ WHERE HebrewBook=1 AND HebrewChapter=1 AND HebrewVerse=1
 ORDER BY HebrewWordID;
 
 -- vocabulary correspondence, high-trust only
--- (after: ATTACH 'hebrew_to_greek.sqlite' AS m;
+-- (after: ATTACH 'hebrew_to_greek_main.sqlite' AS m;
 --         ATTACH '../morphology.sqlite' AS h;
 --         ATTACH '../morphologyLXX.sqlite' AS g;)
 SELECT h.Lexeme, g.Lexeme, COUNT(*) c
@@ -209,7 +209,7 @@ Alternate deliverables / intermediates (all `-alternate` suffixed):
 | `stage2_alignments_alternate.sqlite` | pairs/gaps (3-pass EM, fresh Strong-pair lexicon) |
 | `stage2_strong_pairs_alternate.tsv`, `stage2_pass_stats_alternate.json` | lexicon model + pass stats |
 | `hebrew_to_greek_alternate.tsv/.sqlite` | Hebrew (books 6/7/27 MT) word order base |
-| `greek_to_hebrew_alternate.tsv/.sqlite` | alternate Greek word order base |
+| `greek_alternate_to_hebrew.tsv/.sqlite` | alternate Greek word order base |
 
 Coverage snapshot: Hebrew 36,683 words → 21,181 paired (57.7% — the Hebrew
 Joshua MT chapters without any A-text are unmapped by design); Greek 27,464

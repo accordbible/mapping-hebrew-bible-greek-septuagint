@@ -3,7 +3,7 @@
 
 Encodes the verdicts from the two manual audit batches (audit_rounds.md) as
 declarative MUST-PAIR / FORBIDDEN-PAIR rules, and checks the emitted
-hebrew_to_greek.sqlite against them. Text matching strips cantillation (all
+hebrew_to_greek_main.sqlite against them. Text matching strips cantillation (all
 combining marks) from Hebrew words and compares Greek words by exact text.
 
 Usage: python3 -I v2_gold.py    (exit code 0 = all pass)
@@ -86,7 +86,7 @@ FORBID = [
 ]
 
 def main():
-    m = sqlite3.connect(os.path.join(HERE, "hebrew_to_greek.sqlite"))
+    m = sqlite3.connect(os.path.join(BASE, "deliverables", "hebrew_to_greek_main.sqlite"))
     m.text_factory = lambda b: b.decode("utf-8", "replace")
     rows = m.execute("SELECT HebrewBook, HebrewChapter, HebrewVerse, HebrewWordID, HebrewWord, "
                      "GreekWordID, GreekWord, Move, Conf FROM mapping").fetchall()

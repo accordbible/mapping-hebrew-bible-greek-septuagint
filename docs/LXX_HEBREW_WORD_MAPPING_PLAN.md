@@ -4,14 +4,14 @@ Goal (user's brief): for every OT Hebrew word, find its corresponding Greek
 word(s); for every Greek word, its corresponding Hebrew word(s). Four
 deliverables:
 
-1. `hebrew_to_greek.tsv` — one row per Hebrew word (base = Hebrew word order),
+1. `hebrew_to_greek_main.tsv` — one row per Hebrew word (base = Hebrew word order),
    columns: `HebrewWordID HebrewBook HebrewChapter HebrewVerse HebrewWord
    GreekWordID GreekBook GreekChapter GreekVerse GreekWord` (+confidence).
    Hebrew words with no Greek counterpart (e.g. אֵת) get empty Greek columns;
    n/m matches produce multiple rows repeating the base word.
-2. `greek_to_hebrew.tsv` — mirrored, base = LXX Greek word order
+2. `greek_main_to_hebrew.tsv` — mirrored, base = LXX Greek word order
    (`Source='main'` stream). Greek insertions get empty Hebrew columns.
-3. `hebrew_to_greek.sqlite` + `greek_to_hebrew.sqlite` — same content as
+3. `hebrew_to_greek_main.sqlite` + `greek_main_to_hebrew.sqlite` — same content as
    tables `mapping` (+ index on both IDs, Book/Chapter/Verse) with a metadata
    table (row counts, per-book coverage, build parameters, version).
 
@@ -92,9 +92,9 @@ data in `word_mapping/` folder.
 
 ## 3. Stage 3 — Emit the four deliverables
 
-- `hebrew_to_greek.sqlite`: `mapping(HeWordID, …, GrWordID, …, confidence)`,
+- `hebrew_to_greek_main.sqlite`: `mapping(HeWordID, …, GrWordID, …, confidence)`,
   `verse_pairs`, `unmapped_hebrew(reason)`, `inserted_greek(reason)`, `meta`.
-- `greek_to_hebrew.sqlite`: mirrored.
+- `greek_main_to_hebrew.sqlite`: mirrored.
 - Both TSVs exactly in the user's column format (tab-separated, one row per
   pair; base word repeated for n/m matches; empty fields for gaps).
 - Encoding: UTF-8; TSV quoting without embedded tabs in Word columns.
@@ -149,9 +149,9 @@ data in `word_mapping/` folder.
 PIPELINE COMPLETE — all four deliverables re-written from the final v2 run
 (see §9 for the v2 work and `word_mapping/audit_rounds.md` round C):
 
-- `hebrew_to_greek.tsv/.sqlite`: 450,418 rows over 426,581 Hebrew words;
+- `hebrew_to_greek_main.tsv/.sqlite`: 450,418 rows over 426,581 Hebrew words;
   381,222 paired (89.4%), 45,359 unmapped (articles / waw / אֵת / preps).
-- `greek_to_hebrew.tsv/.sqlite`: 482,791 rows over 479,842 Greek words
+- `greek_main_to_hebrew.tsv/.sqlite`: 482,791 rows over 479,842 Greek words
   (main stream, books 1-39); 402,110 paired (83.8%), 77,732 unmapped
   (articles, particles, LXX addenda in fused verses).
 - Move types: M 376,483; ATT 26,430; JG3 1,047; JH2 400; JH3 501; JG2 198.

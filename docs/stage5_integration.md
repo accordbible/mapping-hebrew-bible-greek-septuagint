@@ -4,7 +4,7 @@ How the verified LXX ↔ Hebrew mapping feeds the note types in
 `25_ABT-LXX_enhancements/NOTES_FEATURE_PLAN.md`.
 
 ## Data produced by this pipeline
-- `word_mapping/hebrew_to_greek.sqlite` + `greek_to_hebrew.sqlite`
+- `word_mapping/hebrew_to_greek_main.sqlite` + `greek_main_to_hebrew.sqlite`
   (`mapping` table + `meta`) — word-level links, both directions, with
   Move / Conf columns.
 - `word_mapping/stage1b_verse_pairs.sqlite` (`verse_links`, `groups`,
@@ -31,7 +31,7 @@ How the verified LXX ↔ Hebrew mapping feeds the note types in
 - The H⇄G model answers "which Hebrew word does this Greek represent" for
   the whole OT — the backbone for lexical commentary.
 - Word-anchored `G` notes (via `<en id="wl…">`) can be generated directly
-  from `greek_to_hebrew.sqlite` lookups.
+  from `greek_main_to_hebrew.sqlite` lookups.
 
 ## `V` notes (textual variants)
 - `verse_links` rows with `Link='exception'` (relocated/split verses) and
